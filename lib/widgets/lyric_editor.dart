@@ -29,6 +29,10 @@ class LyricEditor extends StatelessWidget {
                 isSelected: state.selectedLineIndex == index,
                 isActive: activeLineIndex == index,
                 onTap: () => state.selectLine(index),
+                onDoubleTap: () {
+                  state.selectLine(index);
+                  state.syncCurrentLine();
+                },
                 onTextChanged: (text) {
                   state.updateLineText(index, text);
                 },

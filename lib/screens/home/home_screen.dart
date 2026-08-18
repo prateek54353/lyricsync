@@ -169,7 +169,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _createNewProject() async {
     try {
       final audioPath = await FileService.pickAudioFile();
-      if (audioPath == null) return;
+      if (audioPath == null) {
+        return;
+      }
 
       final project = LyricProject(audioPath: audioPath);
       await _editorState.loadProject(project);

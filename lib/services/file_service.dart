@@ -14,8 +14,15 @@ class FileService {
         allowMultiple: false,
       );
 
-      if (result != null && result.files.single.path != null) {
-        return result.files.single.path;
+      if (result != null && result.files.isNotEmpty) {
+        final file = result.files.first;
+        final path = file.path;
+
+        if (path != null) {
+          return path;
+        } else {
+          return null;
+        }
       }
       return null;
     } catch (e) {

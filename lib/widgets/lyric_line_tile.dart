@@ -8,6 +8,7 @@ class LyricLineTile extends StatelessWidget {
   final bool isSelected;
   final bool isActive;
   final VoidCallback onTap;
+  final VoidCallback? onDoubleTap;
   final Function(String)? onTextChanged;
   final Function(Duration?)? onTimestampChanged;
 
@@ -18,6 +19,7 @@ class LyricLineTile extends StatelessWidget {
     required this.isSelected,
     required this.isActive,
     required this.onTap,
+    this.onDoubleTap,
     this.onTextChanged,
     this.onTimestampChanged,
   });
@@ -37,6 +39,7 @@ class LyricLineTile extends StatelessWidget {
       ),
       child: InkWell(
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Row(

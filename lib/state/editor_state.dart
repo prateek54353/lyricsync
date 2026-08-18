@@ -41,7 +41,11 @@ class EditorState extends ChangeNotifier {
     _selectedLineIndex = -1;
 
     if (project.audioPath != null) {
-      await _audioService.loadAudio(project.audioPath!);
+      try {
+        await _audioService.loadAudio(project.audioPath!);
+      } catch (e) {
+        rethrow;
+      }
     }
 
     notifyListeners();
