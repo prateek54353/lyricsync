@@ -39,7 +39,7 @@ dependencies:
   just_audio: ^0.9.40
 
   # File picking
-  file_picker: ^8.1.6
+  file_picker: ^8.0.0
 
   # Local storage
   path_provider: ^2.1.5
